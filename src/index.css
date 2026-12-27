@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-tcra-navy: #0B3E87;
+  --color-tcra-blue: #0B4DA2;
+  --color-tcra-royal: #1256B5;
+  --color-tcra-sky: #1B6FE0;
+  --color-tcra-ice: #EAF2FC;
+  --color-tcra-surface: #F4F7FC;
+  --color-tcra-green: #00A35A;
+  --color-tcra-flag-green: #1EB53A;
+  --color-tcra-gold: #F4B400;
+  --color-tcra-flag-gold: #FFD11A;
+  --color-tcra-ink: #0F172A;
+  --color-tcra-muted: #475569;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 17px;
+    font-family: var(--font-sans);
+    color: var(--color-tcra-ink);
+    background-color: #ffffff;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark {
+    background-color: #0b192c;
+    color: #e2e8f0;
+  }
+
+  body {
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    line-height: 1.25;
+  }
+}
+
+/* Smooth animated theme toggle icon */
+@keyframes themeIconPop {
+  0% {
+    opacity: 0;
+    transform: rotate(-45deg) scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.animate-theme-icon {
+  animation: themeIconPop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes softGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 209, 26, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 209, 26, 0);
+  }
+}
+
+.theme-btn-glow:hover {
+  animation: softGlowPulse 1.6s ease-in-out infinite;
+}
+
+/* Gentle dark-reading surface adaptation for white/light sections */
+html.dark main .bg-white {
+  background-color: #10243d;
+  color: #f1f5f9;
+}
+
+html.dark main .bg-\[\#F4F7FC\] {
+  background-color: #0b192c;
+}
+
+html.dark main .border-slate-200,
+html.dark main .border-slate-100 {
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+html.dark main .text-slate-600,
+html.dark main .text-slate-500,
+html.dark main .text-slate-700,
+html.dark main .text-slate-800 {
+  color: #cbd5e1;
+}
+
+html.dark main .text-\[\#0B4DA2\],
+html.dark main .text-\[\#0B3D6B\] {
+  color: #8cc2ff;
+}
+
+html.dark main .bg-gradient-to-br.from-\[\#EAF2FC\] {
+  background-image: linear-gradient(135deg, #102847 0%, #122d50 55%, #19314d 100%);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+html.dark main #huduma {
+  background-image: linear-gradient(180deg, #0b192c 0%, #10243d 55%, #0b192c 100%);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+html.dark main #huduma .from-\[\#FAFBFD\] {
+  --tw-gradient-from: #0b192c var(--tw-gradient-from-position);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.tanzania-ribbon {
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #1EB53A 0%,
+    #1EB53A 28%,
+    #FFD11A 28%,
+    #FFD11A 34%,
+    #0F172A 34%,
+    #0F172A 66%,
+    #FFD11A 66%,
+    #FFD11A 72%,
+    #00A3DD 72%,
+    #00A3DD 100%
+  );
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tcraServicesMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.services-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tcraServicesMarquee 42s linear infinite;
+}
+
+.services-marquee-wrapper:hover .services-marquee-track,
+.services-marquee-wrapper:focus-within .services-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-in,
+  .animate-theme-icon,
+  .theme-btn-glow:hover,
+  .services-marquee-track {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

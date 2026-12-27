@@ -1,0 +1,6 @@
+{
+  "name": "TCRA - Mamlaka ya Mawasiliano Tanzania",
+  "description": "Tovuti ya Mamlaka ya Mawasiliano Tanzania (TCRA) inayotoa taarifa za leseni, takwimu za sekta, usalama mtandaoni (TZ-CERT), sheria na miongozo, pamoja na habari na taarifa kwa umma.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
